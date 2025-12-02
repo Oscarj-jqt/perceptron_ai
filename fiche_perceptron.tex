@@ -1,0 +1,67 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=2cm}
+
+\title{Fiche mémo : Le Perceptron\\— L’essentiel à retenir —}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Définition et usage}
+\begin{itemize}
+    \item \textbf{Perceptron :} Modèle simple de neurone artificiel pour la classification binaire (séparer en 0 ou 1).
+    \item Utilisé pour décider si un échantillon (\emph{vecteur de données}) appartient à une classe ou non.
+    \item Apprentissage supervisé : on entraîne sur des données connues puis on prédit la classe de nouvelles données.
+\end{itemize}
+
+\section*{Points-clés à retenir}
+\begin{itemize}
+    \item \textbf{Classe prédite :} Fonction d’activation (« interrupteur »). On prédit 1 si la somme pondérée dépasse 0, sinon 0.
+    \item \textbf{Poids :} coefficients ajustés automatiquement lors de l'entraînement, essentiels pour la séparation des classes.
+    \item \textbf{Apprentissage (\texttt{fit}) :} Le modèle ajuste ses poids à chaque époque pour réduire l’erreur de prédiction.
+    \item \textbf{Époque :} un passage complet sur tout le jeu d'apprentissage.
+    \item Le perceptron ne fonctionne que si les classes sont séparables par une droite (hyperplan).
+\end{itemize}
+
+\section*{Formule fondamentale}
+\[
+    y = H\left(\sum_{i=1}^{n} w_i\,x_i\right) \qquad 
+    H(x) = \begin{cases}
+        1 & \text{si } x > 0\\
+        0 & \text{sinon}
+    \end{cases}
+\]
+{\small (avec \(x_i\) : valeurs de l’exemple, \(w_i\) : poids, \(y\) : classe prédite)}
+
+\textit{Mise à jour (lors d'une erreur) :\quad}
+\[
+    w_i \leftarrow w_i + r \cdot (d - y) \cdot x_i
+\]
+{\small (\(r\) : taux d’apprentissage, \(d\) : classe attendue, \(y\) : prédiction)}
+
+\section*{Cas d’utilisation Python (exemple concret)}
+\begin{verbatim}
+from sklearn.linear_model import Perceptron
+X = [[1,2],[3,1],[2,2]] ; y = [0,1,0]
+model = Perceptron()
+model.fit(X, y)             # Entraînement (ajustement des poids)
+y_pred = model.predict(X)   # Prédictions (classe 0 ou 1 pour chaque échantillon)
+score = model.score(X, y)   # Taux de réussite (comparaison aux vraies classes)
+\end{verbatim}
+
+\section*{À mémoriser}
+\begin{itemize}
+    \item \textbf{fit} : entraînement du modèle (ajustement des poids).
+    \item \textbf{predict} : prédire la classe d’un exemple avec les poids appris.
+    \item \textbf{score} : mesurer la qualité (comparaison prédiction/réalité).
+    \item \textbf{Échantillon = } vecteur de valeurs d'entrée (\( x_1,\ldots,x_n \)).
+    \item \textbf{Poids = } coefficients (\(w_1,\ldots,w_n\)), modifiés à chaque époque par l’apprentissage.
+\end{itemize}
+
+\end{document}
