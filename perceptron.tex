@@ -1,0 +1,82 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{geometry}
+\geometry{margin=2cm}
+
+\title{Fiche mémo : Le Perceptron}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{1. Qu'est-ce que le perceptron ?}
+\begin{itemize}
+    \item Premier modèle de « neurone artificiel » (1958, Rosenblatt)
+    \item Sert à effectuer une \textbf{classification binaire} (séparer en deux classes)
+    \item Fonctionne par apprentissage \textbf{supervisé} (à partir d'exemples connus)
+\end{itemize}
+
+\section*{2. Fonctionnement général}
+\begin{itemize}
+    \item Chaque exemple est décrit par un \textbf{vecteur} d'attributs (caractéristiques)
+    \item Les entrées sont associées à des \textbf{poids} (coefficients)
+    \item Calcul de la sortie~:
+    \[
+        y = \sum_{i=1}^n w_i\,x_i
+    \]
+    \item Passage à une fonction d'activation~:
+    \[
+        H(x) = 
+        \begin{cases}
+            1 & \text{si~} x > 0 \\
+            0 & \text{si~} x \leq 0
+        \end{cases}
+    \]
+    \item Si la sortie vaut 1 : classe 1 ; sinon : classe 0
+\end{itemize}
+
+\section*{3. Apprentissage (entraînement)}
+\begin{enumerate}
+    \item Initialiser les poids (\( W \)), souvent à 0 ou au hasard
+    \item Pour chaque donnée d'entraînement :
+    \begin{enumerate}
+        \item Calculer \( y \) via le produit scalaire
+        \item Comparer à la valeur cible (\( d \))
+        \item Si erreur~: \textbf{mise à jour des poids} :
+        \[
+            w_i \leftarrow w_i + r \cdot (d - y) \cdot x_i
+        \]
+        où \( r \) : taux d'apprentissage, \( d \) : label attendu, \( y \) : prédiction
+    \end{enumerate}
+    \item Répéter jusqu'à ce que l'erreur soit faible ou le nombre d'itérations atteint
+\end{enumerate}
+
+\section*{4. Points à retenir}
+\begin{itemize}
+    \item Le perceptron ne résout que les \textbf{problèmes linéairement séparables}
+    \item Utilise une \textbf{fonction d'activation seuil} (type interrupteur)
+    \item C'est la base des réseaux de neurones modernes (l'idée des couches multiples viendra plus tard)
+\end{itemize}
+
+
+\section*{5. Implémentation Python : principaux points}
+\begin{itemize}
+    \item \textbf{Importer les données} : définir une fonction (ex. \verb|getData|) pour organiser les vecteurs d'entrée (X) et les étiquettes (y).
+    \item \textbf{Prédiction} : la méthode \verb|Perceptron.predict(example, weights)| :
+    \begin{itemize}
+        \item Calcule le produit scalaire entre l’exemple (vecteur) et les poids.
+        \item Applique une fonction d’activation~: retourne 1 si le résultat est positif, 0 sinon.
+        \item La prédiction utilise donc implicitement la fonction d'activation du perceptron.
+    \end{itemize}
+    \item On peut séparer fonction de calcul du produit scalaire et activation, ou, comme souvent, les regrouper dans \verb|predict|.
+\end{itemize}
+
+
+\vspace{1cm}
+\textit{Entrées (\(X\)) $\rightarrow$ [Poids \(W\)] $\rightarrow$ Somme (produit scalaire) $\rightarrow$ Fonction d'activation (Heaviside) $\rightarrow$ Sortie (Classe)}
+
+\end{document}\
