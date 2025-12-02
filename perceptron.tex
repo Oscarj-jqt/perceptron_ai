@@ -99,7 +99,40 @@
     \item Cette démarche (entraîner sur des données, prédire sur d'autres puis comparer à la réalité) est le cœur de la validation des modèles en IA.
 \end{itemize}
 
-% ... (fin du document)
+% ... (le reste du document inchangé ci-dessus)
+
+\section*{8. Fonction d'apprentissage \texttt{fit} (Perceptron)}
+
+\textbf{But :}  
+Calculer le vecteur des poids à partir des exemples d’entraînement.
+
+\textbf{Paramètres typiques} :
+\begin{itemize}
+    \item Un tableau (Numpy) d’exemples d’apprentissage (\texttt{X}),
+    \item Un tableau d’étiquettes associées (\texttt{y}),
+    \item Le taux d'apprentissage (\texttt{learning rate}, noté \(r\)),
+    \item Le nombre d'époques (itérations sur le jeu de données) et/ou une précision souhaitée.
+\end{itemize}
+
+\textbf{Principe de la boucle d'apprentissage :}
+\begin{enumerate}
+    \item Initialise le vecteur des poids (souvent à 0 ou aléatoires).
+    \item Pour chaque époque (passage sur toutes les données)~:
+    \begin{enumerate}
+        \item Parcourt tous les exemples :
+        \begin{enumerate}
+            \item Calcule la réponse (prédiction) à l’aide des poids courants,
+            \item Calcule l’écart (erreur) entre la réponse attendue et la prédiction,
+            \item Met à jour le vecteur des poids, pour réduire l’erreur.
+        \end{enumerate}
+    \end{enumerate}
+    \item (Optionnel) On peut mélanger les exemples à chaque époque pour éviter les biais d'ordre.
+\end{enumerate}
+
+\vspace{0.5cm}
+En résumé, la fonction \texttt{fit} permet de faire "apprendre" au perceptron à classer correctement les exemples, en ajustant progressivement ses poids à chaque itération.
+
+% ... (suite ou fin du document)
 
 \vspace{1cm}
 \textit{Entrées (\(X\)) $\rightarrow$ [Poids \(W\)] $\rightarrow$ Somme (produit scalaire) $\rightarrow$ Fonction d'activation (Heaviside) $\rightarrow$ Sortie (Classe)}
