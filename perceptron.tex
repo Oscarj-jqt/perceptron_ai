@@ -75,6 +75,31 @@
     \item On peut séparer fonction de calcul du produit scalaire et activation, ou, comme souvent, les regrouper dans \verb|predict|.
 \end{itemize}
 
+% ... (le reste du document inchangé au-dessus)
+
+\section*{6. Entraînement du modèle : la fonction \texttt{fit}}
+\begin{itemize}
+    \item La méthode \verb|fit| est la fonction d’apprentissage (ou d'entraînement) du perceptron.
+    \item \textbf{Objectif :} calculer les bons poids (\( W \)) à partir des données d'exemple et de leur classe attendue.
+    \item On doit définir :
+    \begin{itemize}
+        \item Le vecteur de poids initial (\( W \)), souvent mis à zéro ou aléatoire,
+        \item Le nombre d'époques (nombre de passages sur l'ensemble du jeu de données).
+    \end{itemize}
+    \item À chaque époque, on ajuste les poids pour diminuer l’erreur de prédiction, en utilisant la règle d’apprentissage du perceptron.
+\end{itemize}
+
+\section*{7. Prédiction et évaluation}
+\begin{itemize}
+    \item Une fois entraîné (après appel de \verb|fit|), le perceptron peut recevoir de \textbf{nouvelles données} :
+    \begin{itemize}
+        \item On leur applique la méthode \verb|predict| pour obtenir la classe prédite (0 ou 1).
+        \item On compare la prédiction à la classe réelle (test) pour évaluer la performance du modèle.
+    \end{itemize}
+    \item Cette démarche (entraîner sur des données, prédire sur d'autres puis comparer à la réalité) est le cœur de la validation des modèles en IA.
+\end{itemize}
+
+% ... (fin du document)
 
 \vspace{1cm}
 \textit{Entrées (\(X\)) $\rightarrow$ [Poids \(W\)] $\rightarrow$ Somme (produit scalaire) $\rightarrow$ Fonction d'activation (Heaviside) $\rightarrow$ Sortie (Classe)}
