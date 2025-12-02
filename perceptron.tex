@@ -132,7 +132,51 @@ Calculer le vecteur des poids à partir des exemples d’entraînement.
 \vspace{0.5cm}
 En résumé, la fonction \texttt{fit} permet de faire "apprendre" au perceptron à classer correctement les exemples, en ajustant progressivement ses poids à chaque itération.
 
-% ... (suite ou fin du document)
+% ... (le reste du document inchangé précédemment)
+
+\section*{9. Améliorations et utilisation de \texttt{scikit-learn}}
+
+\subsection*{Ajout de l'intercept (décalage)}
+\begin{itemize}
+    \item Dans la version de base, le perceptron ne calcule qu'une séparation passant par l'origine.
+    \item On peut améliorer les performances en ajoutant un \textbf{terme d'interception} (\texttt{intercept}) au modèle, équivalent au biais en régression linéaire.
+    \item À chaque mise à jour, il faut aussi ajuster ce biais en même temps que les poids.
+\end{itemize}
+
+\subsection*{Utilisation de \texttt{scikit-learn}}
+\begin{itemize}
+    \item \texttt{scikit-learn} offre une classe \texttt{Perceptron} très pratique pour implémenter et utiliser facilement cet algorithme en Python.
+    \item Principaux paramètres :
+    \begin{itemize}
+        \item \texttt{eta0} : taux d'apprentissage
+        \item \texttt{tol} : tolérance (seuil d'approximation)
+        \item \texttt{max\_iter} : nombre maximal d'itérations (époques)
+        \item \texttt{shuffle} : mélange les exemples à chaque itération (évite les biais)
+        \item \texttt{warm\_start} : poursuite de l’apprentissage avec nouvelles données
+    \end{itemize}
+    \item Méthodes associées :
+    \begin{itemize}
+        \item \texttt{fit} : entraîne le modèle (\textbf{apprentissage})
+        \item \texttt{predict} : prédit la classe à partir des poids obtenus
+        \item \texttt{score} : évalue la performance du modèle sur des données
+    \end{itemize}
+\end{itemize}
+
+\noindent\textbf{Exemple d'utilisation avec \texttt{scikit-learn} :}
+\begin{verbatim}
+from sklearn.linear_model import Perceptron
+
+X = [[1,1], [2,2], [3,3]]
+y = [1, 0, 1]
+model = Perceptron(tol=1e-3)
+model.fit(X, y)
+score = model.score(X, y)
+\end{verbatim}
+
+\vspace{0.5cm}
+Utiliser scikit-learn permet d’aller plus vite et d’entraîner/tester facilement, mais il est important de bien comprendre l’algorithme “à la main” pour l’expliquer !
+
+% ... (fin du document)
 
 \vspace{1cm}
 \textit{Entrées (\(X\)) $\rightarrow$ [Poids \(W\)] $\rightarrow$ Somme (produit scalaire) $\rightarrow$ Fonction d'activation (Heaviside) $\rightarrow$ Sortie (Classe)}
