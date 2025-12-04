@@ -1,0 +1,52 @@
+Perceptron ancêtre de réseau de neurones par Frank Rosenblatt (psychologue américain 1958)
+
+
+
+
+avec cela on fera une fonction fit qui est l'entraînement avec quoi on défit le vecteur des poids (w) le nombre d'époques. Et donc c'est cela lorsque l'on appelle l'entraînement en IA
+
+Une fois le modèle entraîné on lui passe des données de test afin d'effectuer des prédictions si des
+échantillons sont d'une classe à une autre pour comparer à la réalité n'est-ce pas
+
+Ensemble de neurones constituant un réseau entraînées au préalable -> modèle
+à l'issue d'un entraînement le modèle détermine à un % de chance la catégorie correspondant
+dans le cas d'une analyse d'une image (oiseau, voiture, avion).
+Le réseau apprend à reconnaitre les images
+Couche de sortie et d'entrée : 
+l'entre est l'image, les données donnés au modèle -> le réseau analyse puis rend à la 
+couche de sortie le résultat le plus probable
+Plus tard le système sait reconnaître les données auxquelles il a été entraîné
+
+On parle de "flatten" pour applatir les couches afin de les rendre en 1D (2D -> 1D)
+---
+Notes sur le Deep Learning (CNN, classification d'images)
+
+Outils et bibliothèques :
+- TensorFlow / Keras : frameworks pour créer et entraîner des réseaux de neurones
+- Matplotlib : visualisation des données et des résultats
+- NumPy : manipulation efficace des tableaux de données
+- Scikit-learn : métriques et outils d'évaluation
+
+Étapes à suivre pour un projet de classification supervisée :
+1. Importer les bibliothèques nécessaires
+2. Charger et explorer les données (visualiser quelques exemples)
+3. Prétraiter les données (normalisation, éventuellement augmentation)
+4. Construire le modèle (définir l'architecture du réseau)
+5. Compiler le modèle (choix de l'optimiseur, fonction de perte, métriques)
+6. Entraîner le modèle (fit sur les données d'entraînement, validation)
+7. Évaluer le modèle (précision, courbes d'apprentissage, matrice de confusion)
+8. Interpréter et améliorer (ajuster l'architecture, les hyperparamètres, etc.)
+
+Bonnes pratiques :
+- Toujours visualiser les données avant d'entraîner
+- Normaliser les entrées pour faciliter l'apprentissage
+- Surveiller la performance sur un jeu de validation pour éviter le sur-apprentissage
+- Utiliser des courbes d'apprentissage pour détecter les problèmes
+- Interpréter la matrice de confusion pour comprendre les erreurs du modèle
+- Commencer simple, complexifier si besoin
+
+Principe transférable :
+Ce workflow est applicable à tout problème de classification supervisée (images, texte, son, etc.)
+Le deep learning permet d'automatiser la reconnaissance de patterns dans des données variées.
+
+
